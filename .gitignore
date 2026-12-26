@@ -1,0 +1,61 @@
+# ===== VC06 仓库忽略规则（目标：保持仓库远小于 10MB） =====
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+out/
+*.min.js
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# 密钥与本地配置（绝不进仓库）
+.env
+.env.*
+*.key
+*.pem
+config.local.*
+*.secret
+
+# 运行环境与缓存
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# 编辑器与系统
+.vscode/
+.idea/
+*.code-workspace
+
+# 大文件与打包产物（源代码包、媒体资源不入库）
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.exe
+*.dll
+*.mp4
+*.mov
+*.mp3
+*.psd
+images/*.png
+images/*.jpg
+images/*.jpeg
+images/*.gif
+assets/*.png
+assets/*.jpg
+screenshots/
+# 说明：若需提交少量必要图片，请单独用 !images/keep.png 放行并压缩体积
+
+# 本地临时/备份
+*.bak
+*.orig
+_backup/

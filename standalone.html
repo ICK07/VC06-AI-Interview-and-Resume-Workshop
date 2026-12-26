@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VC06 · AI 面试与简历工坊</title>
+  <style>
+/* VC06-AI 面试与简历工坊 —— 简洁浅色样式，无外部依赖 */
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --line: #e4e9f0;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #0f766e;
+  --soft: #eff6ff;
+  --warn: #b45309;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.65 "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.top { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 0 16px; }
+.top h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--primary);
+  background: var(--soft); border: 1px solid #dbeafe; border-radius: 5px; padding: 1px 7px; vertical-align: 2px; }
+.sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 8px; padding-top: 16px; padding-bottom: 4px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: var(--card); color: var(--text);
+  padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.tab:hover { border-color: #c7d2fe; }
+.tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+main { padding-top: 16px; padding-bottom: 40px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.card, .job-card, .current-q, .review, .chat-item {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px;
+}
+.job-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.job-card h3 { margin: 0 0 8px; font-size: 17px; }
+.job-card p { margin: 0 0 10px; color: var(--text); font-size: 14px; }
+.job-card .btn { margin-top: 12px; }
+.muted { color: var(--muted); font-size: 13px; }
+.btn { border: 0; border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer; font-weight: 500; }
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.btn.ghost:hover { color: var(--text); }
+.btn.sm { padding: 5px 11px; font-size: 12px; }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+label { font-size: 14px; }
+select { border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; background: #fff; color: var(--text); font-size: 14px; }
+textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+  font: 14px/1.6 inherit; font-family: inherit; color: var(--text); resize: vertical; background: #fff; }
+textarea:focus, select:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+.iv-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; font-size: 14px; }
+.round-tag { background: var(--soft); color: var(--primary); border-radius: 6px; padding: 3px 10px; font-weight: 600; font-size: 13px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; color: var(--primary);
+  background: var(--soft); border-radius: 5px; padding: 1px 8px; margin-right: 8px; white-space: nowrap; }
+.badge.alt { color: var(--accent); background: #ecfdf5; }
+.badge.ok { color: var(--warn); background: #fffbeb; }
+.current-q p { margin: 10px 0 0; font-size: 16px; font-weight: 600; }
+.chat-item { font-size: 14px; }
+.q-line, .a-line { margin-bottom: 8px; }
+.c-line pre { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13.5px; color: #374151; }
+.intercept { display: none; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+  border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+.intercept.show { display: block; }
+.review h3 { margin: 0 0 6px; }
+.review h4 { margin: 18px 0 6px; font-size: 15px; border-left: 3px solid var(--primary); padding-left: 9px; }
+.review ol, .review ul { margin: 6px 0; padding-left: 26px; }
+.stat-line { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.res-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 12px; }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 10px 0 16px; }
+.field { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.field.missing { background: #fffbeb; border-color: #fde68a; }
+.field-k { font-size: 12px; color: var(--muted); font-weight: 600; }
+.field-v { font-size: 14px; margin: 3px 0; word-break: break-word; }
+.field.missing .field-v { color: var(--warn); font-weight: 600; }
+.field-e { font-size: 12px; color: var(--muted); }
+h4 { font-size: 15px; margin: 16px 0 8px; }
+h5 { font-size: 14px; margin: 12px 0 6px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f8fafc; font-weight: 600; white-space: nowrap; }
+td { word-break: break-word; }
+details.hist { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; background: #fcfdff; }
+details.hist summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.foot { color: var(--muted); font-size: 12px; padding-top: 8px; padding-bottom: 24px; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+  background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: .2s; z-index: 99; max-width: 90vw; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.err { background: #b91c1c; }
+
+/* ===== 移动端适配（窄屏 / 手机浏览器） ===== */
+@media (max-width: 600px) {
+  .wrap { padding: 0 12px; }
+  .top { padding: 14px 0 12px; }
+  .top h1 { font-size: 18px; }
+  .tag { font-size: 11px; }
+  .sub { font-size: 12px; }
+  .tabs { gap: 6px; padding-top: 12px; }
+  .tab { padding: 7px 13px; font-size: 13px; }
+  .card, .job-card, .current-q, .review, .chat-item { padding: 13px 14px; }
+  .job-grid, .field-grid { grid-template-columns: 1fr; }
+  .iv-head { gap: 8px; }
+  .iv-head .btn { margin-left: auto; }
+  .row { gap: 8px; }
+  .row > .btn.primary { width: 100%; }
+  .btn { padding: 10px 16px; }
+  .badge { white-space: normal; }
+  table { font-size: 12px; }
+  th, td { padding: 7px 8px; }
+  /* 16px 可避免 iOS Safari 聚焦输入框时自动放大页面 */
+  select, textarea { font-size: 16px; }
+}
+
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>AI 面试与简历工坊 <span class="tag">VC06</span></h1>
+      <p class="sub">选岗位练 8 轮模拟面试 · 简历按岗位改述不编造 · 本地自动保存</p>
+    </div>
+  </header>
+
+  <nav class="tabs wrap">
+    <button class="tab active" data-view="interview">模拟面试</button>
+    <button class="tab" data-view="resume">简历优化</button>
+    <button class="tab" data-view="mapping">对照表</button>
+    <button class="tab" data-view="history">历史记录</button>
+  </nav>
+
+  <main class="wrap">
+    <section id="panel-interview" class="panel active">
+      <div id="interviewBody"></div>
+    </section>
+
+    <section id="panel-resume" class="panel">
+      <div class="card">
+        <div class="row">
+          <label>目标岗位 <select id="resumeJob"></select></label>
+        </div>
+        <textarea id="resumeInput" rows="9" placeholder="在此粘贴纯文本简历，例如：
+张三
+学历：本科，计算机科学与技术专业
+技能：Java、MySQL、Git
+项目：负责校园二手交易平台后端接口开发，使用 Spring Boot 实现登录与商品管理
+（缺少的字段会自动标为【未提供】，不会编造）"></textarea>
+        <div class="row">
+          <button class="btn primary" id="runResume">开始解析</button>
+          <span class="muted">仅接受纯文本粘贴；缺字段标「【未提供】」，不新增原文没有的事实</span>
+        </div>
+      </div>
+      <div id="resumeResult" class="card"></div>
+    </section>
+
+    <section id="panel-mapping" class="panel">
+      <div class="card">
+        <div class="row">
+          <label>查看岗位 <select id="mapJob"></select></label>
+        </div>
+        <div id="mappingBody"></div>
+      </div>
+    </section>
+
+    <section id="panel-history" class="panel">
+      <div class="card" id="historyBody"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">VC06-AI 面试与简历工坊 · 课程示例项目 · 数据仅存于本机浏览器</footer>
+  <div id="toast" class="toast"></div>
+
+  <script>
+/* ============================================================
+ * VC06-AI 面试与简历工坊 —— 示例岗位题库与对照基准数据
+ * 说明：全部为课程内自定义示例数据，不采集真实招聘网站信息。
+ * 每个岗位含：要求说明、考察重点 requirements、8 道常问问题。
+ * 每题的 req 指向 requirements 下标，用于生成「问题-岗位要求」对照表。
+ * ============================================================ */
+const JOBS = [
+  {
+    id: 'backend',
+    name: '后端开发',
+    intro: '负责服务端接口、数据存储与系统稳定性，关注并发、性能、事务与安全。',
+    requirements: [
+      '扎实的编程语言与数据结构基础',
+      '数据库设计与 SQL / 事务理解',
+      'HTTP / REST 接口与网络基础',
+      '并发处理与缓存使用经验',
+      '系统排错、日志与稳定性意识',
+      '分层架构与代码可维护性',
+      '安全与权限控制意识',
+      '项目协作与版本管理实践'
+    ],
+    questions: [
+      {
+        q: '讲讲你对一次 HTTP 请求从客户端到服务端再返回的全过程的理解。',
+        req: 2,
+        keywords: ['DNS', 'TCP', 'HTTP', '请求', '响应', '状态码', '三次握手', 'HTTPS'],
+        hint: '可按 DNS 解析、建立连接、请求报文、服务端处理、响应与状态码的顺序组织思路，不必背诵标准答案。'
+      },
+      {
+        q: '数据库事务的 ACID 是什么？在什么场景下你会担心脏读或幻读？',
+        req: 1,
+        keywords: ['ACID', '原子', '一致', '隔离', '持久', '脏读', '幻读', '隔离级别', '锁'],
+        hint: '先说清四个特性的含义，再结合并发读写场景谈隔离级别与锁的取舍即可。'
+      },
+      {
+        q: '如果某个接口响应突然变慢，你会怎么一步步定位问题？',
+        req: 4,
+        keywords: ['日志', '监控', '慢查询', '索引', '链路', 'CPU', '内存', '压测', '定位'],
+        hint: '建议按「先确认范围、再看日志与监控、查数据库与依赖、最后压测验证」的顺序描述排查路径。'
+      },
+      {
+        q: '索引为什么能加快查询？又为什么会拖慢写入？',
+        req: 1,
+        keywords: ['B+', '树', '索引', '查询', '写入', '维护', '最左前缀', '回表'],
+        hint: '从索引结构与额外维护成本两方面对比，能举一个自己用过的例子更好。'
+      },
+      {
+        q: '高并发下你会用哪些手段保护数据库？缓存怎么用才不出问题？',
+        req: 3,
+        keywords: ['缓存', 'Redis', '限流', '熔断', '队列', '读写分离', '穿透', '击穿', '雪崩'],
+        hint: '可围绕缓存、限流、削峰、读写分离展开，并说明缓存一致性或穿透的应对思路。'
+      },
+      {
+        q: 'RESTful 接口设计时你遵循哪些约定？如何做参数校验与错误返回？',
+        req: 2,
+        keywords: ['GET', 'POST', '资源', '状态码', '幂等', '参数', '校验', 'JSON', '错误'],
+        hint: '谈清资源命名、HTTP 方法语义、幂等性与统一错误码设计即可。'
+      },
+      {
+        q: '用户认证与权限控制你了解哪些方案？如何避免越权访问？',
+        req: 6,
+        keywords: ['Token', 'JWT', 'Session', '鉴权', '权限', '越权', '加密', '密码', 'OAuth'],
+        hint: '可从登录态保持、权限校验位置、水平/垂直越权防护几个角度说明。'
+      },
+      {
+        q: '介绍一个你做过的后端项目，说明你的分层设计与遇到的一处技术难点。',
+        req: 5,
+        keywords: ['项目', '分层', 'Controller', 'Service', 'DAO', '模块', '难点', '重构', '版本'],
+        hint: '按「背景-职责-分层-难点-收获」来讲，重点说清自己实际承担的部分，不要夸大。'
+      }
+    ]
+  },
+  {
+    id: 'frontend',
+    name: '前端开发',
+    intro: '负责页面交互与用户体验，关注组件化、状态管理、性能与浏览器兼容。',
+    requirements: [
+      'HTML / CSS / JavaScript 基础',
+      '组件化与模块化开发思维',
+      '状态管理与数据流理解',
+      '页面性能与渲染优化意识',
+      '异步请求与接口联调能力',
+      '响应式与可访问性基础',
+      '浏览器调试与问题定位能力',
+      '工程化与版本协作实践'
+    ],
+    questions: [
+      {
+        q: '浏览器从输入 URL 到页面渲染出来，大致经历了哪些阶段？',
+        req: 0,
+        keywords: ['解析', 'DOM', 'CSSOM', '渲染树', '布局', '绘制', '回流', '重绘', '脚本'],
+        hint: '可按解析 HTML/CSS、构建渲染树、布局与绘制的思路描述，不必逐字背诵。'
+      },
+      {
+        q: '什么是回流（reflow）和重绘（repaint）？如何减少它们带来的性能开销？',
+        req: 3,
+        keywords: ['回流', '重绘', '布局', 'GPU', 'transform', '批量', '脱离文档流', '性能'],
+        hint: '区分「改布局」与「只改外观」，再谈批量修改、动画用 transform 等常见做法。'
+      },
+      {
+        q: '说说事件冒泡与事件捕获，以及事件委托为什么能提升性能。',
+        req: 0,
+        keywords: ['冒泡', '捕获', '委托', 'target', '监听', '父元素', '动态'],
+        hint: '先讲清传播顺序，再结合动态列表的场景说明委托减少了什么开销。'
+      },
+      {
+        q: 'Promise、async/await 解决了什么问题？如何处理并发请求与异常？',
+        req: 4,
+        keywords: ['Promise', 'async', 'await', 'all', '异步', '回调', '异常', 'catch', '并发'],
+        hint: '从回调地狱谈起，说明 await 的可读性与 try/catch、Promise.all 的用法。'
+      },
+      {
+        q: '你如何组织一个稍复杂页面的组件划分与状态管理？',
+        req: 1,
+        keywords: ['组件', '状态', 'props', '拆分', '复用', '单向数据流', '提升', '管理'],
+        hint: '讲清「按职责拆分、状态尽量收敛、必要时上提」，能结合框架经验更好。'
+      },
+      {
+        q: '前端调用后端接口时，如何处理加载状态、失败重试与 token 过期？',
+        req: 4,
+        keywords: ['loading', '错误', '重试', 'token', '拦截器', '超时', '401', '缓存'],
+        hint: '围绕统一请求封装、状态反馈与鉴权失效处理来组织回答。'
+      },
+      {
+        q: '怎样让页面在不同屏幕尺寸下都好用？你对可访问性有哪些实践？',
+        req: 5,
+        keywords: ['响应式', '媒体查询', 'flex', 'grid', '语义化', 'alt', '键盘', '对比度'],
+        hint: '可从弹性布局、断点、语义化标签与键盘可达性几个角度作答。'
+      },
+      {
+        q: '介绍一个你做过的前端项目，说明你如何调试并解决过一个棘手的 bug。',
+        req: 6,
+        keywords: ['项目', '调试', 'DevTools', '断点', '复现', 'bug', '定位', '控制台'],
+        hint: '按「现象-复现-定位-验证」描述排查过程，重点体现你的定位方法。'
+      }
+    ]
+  },
+  {
+    id: 'qa',
+    name: '软件测试',
+    intro: '负责质量保障与缺陷管理，关注用例设计、自动化、回归与质量门禁。',
+    requirements: [
+      '测试流程与测试类型理解',
+      '测试用例设计方法（等价类、边界值等）',
+      '缺陷描述、分级与跟踪',
+      '接口测试与断言设计',
+      '自动化测试基础与脚本能力',
+      '回归测试与冒烟测试实践',
+      '质量门禁与持续集成意识',
+      '需求分析与风险识别能力'
+    ],
+    questions: [
+      {
+        q: '黑盒测试与白盒测试有什么区别？各自适合什么阶段？',
+        req: 0,
+        keywords: ['黑盒', '白盒', '功能', '代码', '覆盖率', '阶段', '内部', '外部'],
+        hint: '从「是否关注内部实现」切入，再谈适用阶段与各自的局限。'
+      },
+      {
+        q: '请对「输入框只允许 1-100 的整数」设计测试用例，你会怎么覆盖？',
+        req: 1,
+        keywords: ['等价类', '边界值', '有效', '无效', '0', '1', '100', '101', '小数', '空'],
+        hint: '用有效/无效等价类加边界值（0、1、100、101、非数字、空）来组织，条理比数量重要。'
+      },
+      {
+        q: '一个合格的缺陷（Bug）报告应包含哪些内容？如何判定严重级别？',
+        req: 2,
+        keywords: ['复现步骤', '预期', '实际', '环境', '截图', '严重', '优先级', '日志'],
+        hint: '强调「可复现、信息完整」，并说明严重程度与修复优先级的区别。'
+      },
+      {
+        q: '冒烟测试、回归测试、全量测试分别在什么时机做？',
+        req: 5,
+        keywords: ['冒烟', '回归', '全量', '提测', '发布', '主路径', '核心', '改动'],
+        hint: '按版本节奏说明各自的触发时机与目标，突出主路径与改动影响的覆盖。'
+      },
+      {
+        q: '接口测试一般怎么设计？除了返回码还要校验什么？',
+        req: 3,
+        keywords: ['状态码', '字段', '断言', '参数', '异常', '边界', '鉴权', '契约', '响应'],
+        hint: '围绕契约字段、数据类型、错误码与异常入参来谈，可提及接口文档作为依据。'
+      },
+      {
+        q: '你怎么看待自动化测试？哪些内容适合自动化，哪些不适合？',
+        req: 4,
+        keywords: ['自动化', '稳定', '重复', '脚本', '维护成本', 'UI', '接口', '收益'],
+        hint: '从「重复、稳定、回归价值高」的场景切入，并客观谈维护成本。'
+      },
+      {
+        q: '需求评审阶段，测试人员应该提前关注哪些风险点？',
+        req: 7,
+        keywords: ['需求', '歧义', '边界', '异常', '验收', '风险', '可测', '影响'],
+        hint: '谈清需求是否明确、异常分支是否定义、验收标准是否可衡量。'
+      },
+      {
+        q: '如果开发修复后问题仍偶发复现，你会如何推进定位与质量门禁？',
+        req: 6,
+        keywords: ['复现', '日志', '环境', '门禁', '阻塞', 'CI', '钩子', '验证', '回归'],
+        hint: '可从稳定复现、补充日志、卡住合并门禁、补充回归用例几个角度回答。'
+      }
+    ]
+  },
+  {
+    id: 'aiapp',
+    name: 'AI 应用开发',
+    intro: '负责将大模型能力接入应用，关注提示词设计、输出约束、事实一致性与评估。',
+    requirements: [
+      '大模型 API 调用与基本参数理解',
+      '提示词（Prompt）设计与结构化输出',
+      'Bash/JS 等脚本与接口封装能力',
+      '输出事实一致性与幻觉防范',
+      '本地持久化与数据安全意识',
+      '结果可追溯与对照验证设计',
+      '失败路径与边界输入处理',
+      '效果评估与迭代方法'
+    ],
+    questions: [
+      {
+        q: '调用大模型 API 时，temperature、max_tokens 等参数大致起什么作用？',
+        req: 0,
+        keywords: ['temperature', '随机', '确定性', 'max_tokens', '长度', 'top', '参数'],
+        hint: '说明温度影响输出随机性、长度上限影响截断即可，结合场景谈取值取舍。'
+      },
+      {
+        q: '如何设计提示词，让模型稳定输出指定的结构化字段？',
+        req: 1,
+        keywords: ['角色', '格式', 'JSON', '示例', '约束', '字段', 'few-shot', '指令'],
+        hint: '从角色设定、明确格式、给出示例、限定禁止项几个要素组织回答。'
+      },
+      {
+        q: '在简历解析场景里，怎样保证模型不编造原文没有的经历？',
+        req: 3,
+        keywords: ['原文', '不编造', '未提供', '事实', '一致性', '校验', '引用', '约束'],
+        hint: '可从提示词约束、字段级依据回溯、缺失显式标记「未提供」三层来说明。'
+      },
+      {
+        q: 'API 密钥应当如何管理，才能避免泄露进代码仓库？',
+        req: 4,
+        keywords: ['环境变量', 'gitignore', '本地', '配置', '密钥', '泄露', '不进仓库'],
+        hint: '强调密钥放本地配置或环境变量、加入 .gitignore、仓库内不留明文。'
+      },
+      {
+        q: '模型返回不稳定或答非所问时，你会从哪些方面排查与改进？',
+        req: 7,
+        keywords: ['提示词', '样例', '评估', '日志', '对比', '迭代', '测试集', '约束'],
+        hint: '建议用固定样例集做回归对比，逐项调整提示词与校验逻辑。'
+      },
+      {
+        q: '如何为 AI 生成结果建立「对照表」以便人工核验？',
+        req: 5,
+        keywords: ['对照', '映射', '原文', '依据', '逐条', '可追溯', '核验'],
+        hint: '说明每条输出对应哪条输入依据、如何逐条核对一致性的设计思路。'
+      },
+      {
+        q: '用户输入为空或明显与任务无关时，应用应如何处理？',
+        req: 6,
+        keywords: ['校验', '空', '拦截', '提示', '无关', '失败路径', '边界'],
+        hint: '讲清前端先做输入校验与无关拦截，不产生无效调用、不计入流程轮次。'
+      },
+      {
+        q: '介绍一个你做过的 AI 相关小应用，说明你如何验证输出没有违背约束。',
+        req: 3,
+        keywords: ['项目', '约束', '验证', '对照', '一致性', '测试', '结果'],
+        hint: '按「功能-约束-验证方法-结论」描述，重点是验证手段而非功能堆砌。'
+      }
+    ]
+  }
+];
+
+/* 无关输入判定词库：命中这些且不含岗位技术词时，视为跑题/无关请求 */
+const OFF_TOPIC_PHRASES = [
+  '天气', '下雨', '晴天', '午饭', '晚饭', '吃什么', '饿了', '游戏', '打游戏',
+  '王者', '吃鸡', '恋爱', '交朋友', '周末去哪', '放假', '请假', '代写', '帮我写',
+  '作业答案', '讲个笑话', '笑话', '星座', '运势', '股票', '买什么', '电影',
+  '唱歌', '你好啊', '在吗', '闲聊', '吐槽', '心情不好'
+];
+
+/* 岗位/技术相关词库：命中任一词则认为是围绕面试/岗位的有效回答 */
+const ON_TOPIC_WORDS = [
+  '接口', '数据库', '算法', '测试', '需求', '项目', '代码', '编程', 'Java', 'Python',
+  'JavaScript', 'SQL', 'React', 'Vue', 'HTTP', 'TCP', '缓存', 'Redis', '并发', '事务',
+  '索引', '锁', '组件', '状态', '性能', '优化', '部署', '框架', '用例', '缺陷', 'bug',
+  '模型', '训练', '提示词', 'API', 'token', '鉴权', '权限', '后端', '前端', '服务端',
+  '简历', '实习', '学历', '技能', '字段', '断言', '回归', '冒烟', '日志', '监控',
+  '分层', '架构', '设计', '校验', '异常', '并发', '质量', '门禁', '一致', '对照',
+  '线程', '进程', '内存', '网络', '协议', '函数', '变量', '对象', '数组', '字符串'
+];
+
+</script>
+  <script>
+/* ============================================================
+ * VC06-AI 面试与简历工坊 —— 核心逻辑（纯前端，零依赖）
+ * 生成通道：内置离线规则引擎（立项登记：本地规则通道）
+ * 说明：
+ *  - 不联网、不需要 API Key，演示稳定；密钥永不写入本仓库。
+ *  - 面试只给「点评与思路」，不替用户写出完美答案。
+ *  - 简历解析只做字段抽取与措辞改述，缺字段标【未提供】，不编造事实。
+ *  - 对话、简历、复盘均存入 localStorage，刷新/重启后仍在。
+ * ============================================================ */
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'vc06_workshop_state_v1';
+  const ROUND_COUNT = 8;
+
+  // ---------- 状态 ----------
+  let state = loadState();
+
+  function defaultState() {
+    return {
+      view: 'interview',
+      interview: null, // { jobId, round, records:[], finished }
+      resume: null,    // 最近一次解析结果
+      interviews: [],  // 历史面试
+      resumes: []      // 历史简历
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed);
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      // 注意：必须 JSON 序列化后写入，避免 [object Object] 导致重启丢数据
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      toast('本地保存失败：浏览器存储不可用或已满', 'err');
+    }
+  }
+
+  // ---------- 工具 ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function getJob(id) { return JOBS.find(function (j) { return j.id === id; }) || null; }
+  function jobOptions(selected) {
+    return JOBS.map(function (j) {
+      return '<option value="' + j.id + '"' + (j.id === selected ? ' selected' : '') + '>' + esc(j.name) + '</option>';
+    }).join('');
+  }
+  let toastTimer = null;
+  function toast(msg, type) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show ' + (type === 'err' ? 'err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.className = 'toast'; }, 2600);
+  }
+
+  // 判断是否为「与岗位无关」的输入
+  function isOffTopic(text) {
+    const t = String(text || '');
+    const hasOff = OFF_TOPIC_PHRASES.some(function (w) { return t.indexOf(w) !== -1; });
+    if (!hasOff) return false;
+    const hasOn = ON_TOPIC_WORDS.some(function (w) { return t.toLowerCase().indexOf(w.toLowerCase()) !== -1; });
+    return !hasOn;
+  }
+
+  // 关键词命中（不区分大小写）
+  function hitKeywords(text, keywords) {
+    const t = String(text || '').toLowerCase();
+    return keywords.filter(function (k) { return t.indexOf(k.toLowerCase()) !== -1; });
+  }
+
+  // ---------- 面试模块 ----------
+  function startInterview(jobId) {
+    const job = getJob(jobId);
+    if (!job) { toast('所选岗位不存在，请重新选择', 'err'); return; }
+    state.interview = { jobId: jobId, round: 0, records: [], finished: false };
+    saveState();
+    renderInterview();
+  }
+
+  function submitAnswer() {
+    const iv = state.interview;
+    if (!iv || iv.finished) { toast('请先选择一个岗位开启面试', 'err'); return; }
+    const job = getJob(iv.jobId);
+    const q = job.questions[iv.round];
+    const input = $('answerInput');
+    const answer = (input.value || '').trim();
+
+    if (!answer) { toast('请输入你的回答后再提交', 'err'); return; }
+    // 失败路径：无关问题拦截，轮次不递增、不生成新题
+    if (isOffTopic(answer)) {
+      $('interceptBox').innerHTML =
+        '<strong>拦截提示：</strong>该问题不属于本岗位考察重点，请围绕面试题目作答。本轮不计入进度。';
+      $('interceptBox').classList.add('show');
+      return;
+    }
+    $('interceptBox').classList.remove('show');
+    $('interceptBox').innerHTML = '';
+
+    const hits = hitKeywords(answer, q.keywords);
+    const comment = buildComment(answer, q, hits);
+    iv.records.push({
+      round: iv.round + 1,
+      question: q.q,
+      answer: answer,
+      hits: hits,
+      comment: comment
+    });
+    iv.round += 1;
+    if (iv.round >= ROUND_COUNT) {
+      iv.finished = true;
+      saveInterviewHistory();
+      toast('8 轮面试已完成，复盘已生成');
+    }
+    input.value = '';
+    saveState();
+    renderInterview();
+  }
+
+  // 点评生成：只给评价与改进思路，绝不输出标准答案
+  function buildComment(answer, q, hits) {
+    const len = answer.length;
+    let coverage;
+    if (hits.length >= 3) coverage = '回答覆盖了多个关键要点，方向是对的';
+    else if (hits.length >= 1) coverage = '回答触及了部分要点（' + hits.join('、') + '）';
+    else coverage = '本轮回答暂未明显触及该题的考察要点';
+
+    let depth = len >= 120 ? '描述比较充分' : (len >= 50 ? '表述简洁' : '内容偏短，可以再展开一些');
+    const parts = [coverage + '，' + depth + '。'];
+    parts.push('改进思路：' + q.hint);
+    parts.push('（本工具只提供点评与思路，不代写完整答案。）');
+    return parts.join('\n');
+  }
+
+  function saveInterviewHistory() {
+    const iv = state.interview;
+    const job = getJob(iv.jobId);
+    const item = {
+      id: 'iv_' + Date.now(),
+      time: new Date().toLocaleString('zh-CN'),
+      jobId: iv.jobId,
+      jobName: job.name,
+      round: iv.round,
+      records: iv.records.slice(),
+      review: buildReview(iv, job)
+    };
+    state.interviews.unshift(item);
+    if (state.interviews.length > 50) state.interviews.length = 50;
+  }
+
+  // 复盘：岗位看重什么 + 本轮表现对照
+  function buildReview(iv, job) {
+    const recs = iv.records || [];
+    const totalHits = recs.reduce(function (s, r) { return s + r.hits.length; }, 0);
+    const avgLen = recs.length ? Math.round(recs.reduce(function (s, r) { return s + r.answer.length; }, 0) / recs.length) : 0;
+    const good = [];
+    const weak = [];
+    if (totalHits >= 12) good.push('多数轮次能命中岗位考察的关键术语与要点');
+    else good.push('已完成全部 ' + ROUND_COUNT + ' 轮作答，保持了完整面试流程');
+    if (avgLen >= 80) good.push('回答平均长度较充分，能展开说明');
+    if (totalHits < 12) weak.push('部分轮次对考察要点的覆盖不足，建议先看清题目考查方向');
+    if (avgLen < 80) weak.push('平均回答偏简短，建议按「观点-理由-例子」补充');
+    if (weak.length === 0) weak.push('可进一步结合真实项目细节，让回答更有说服力');
+    return {
+      jobName: job.name,
+      requirements: job.requirements.slice(),
+      strengths: good,
+      weaknesses: weak,
+      direction: '对照下方逐轮表现，优先补强命中要点较少的轮次；复盘仅基于你的实际回答生成，不新增未经提供的内容。',
+      stat: { rounds: recs.length, totalHits: totalHits, avgLen: avgLen }
+    };
+  }
+
+  function renderInterview() {
+    const box = $('interviewBody');
+    const iv = state.interview;
+    if (!iv) {
+      box.innerHTML =
+        '<div class="job-grid">' + JOBS.map(function (j) {
+          return '<div class="job-card"><h3>' + esc(j.name) + '</h3>' +
+            '<p>' + esc(j.intro) + '</p>' +
+            '<div class="muted">共 ' + j.requirements.length + ' 项考察要求 · ' + j.questions.length + ' 道常问问题</div>' +
+            '<button class="btn primary" data-start="' + j.id + '">开启模拟面试</button></div>';
+        }).join('') + '</div>';
+      bindStartButtons();
+      return;
+    }
+    const job = getJob(iv.jobId);
+    let html = '<div class="iv-head"><span>当前岗位：<strong>' + esc(job.name) + '</strong></span>' +
+      '<span class="round-tag">轮次 ' + Math.min(iv.round + (iv.finished ? 0 : 1), ROUND_COUNT) + ' / ' + ROUND_COUNT + '</span>' +
+      '<button class="btn ghost sm" id="restartIv">重新选择岗位</button></div>';
+
+    // 历史对话记录
+    if (iv.records.length) {
+      html += '<div class="chat-list">' + iv.records.map(function (r) {
+        return '<div class="chat-item">' +
+          '<div class="q-line"><span class="badge">第 ' + r.round + ' 轮 · 提问</span>' + esc(r.question) + '</div>' +
+          '<div class="a-line"><span class="badge alt">你的回答</span>' + esc(r.answer) + '</div>' +
+          '<div class="c-line"><span class="badge ok">点评</span><pre>' + esc(r.comment) + '</pre></div>' +
+          '</div>';
+      }).join('') + '</div>';
+    }
+
+    if (iv.finished) {
+      const review = buildReview(iv, job);
+      html += renderReview(review, iv.records);
+    } else {
+      const q = job.questions[iv.round];
+      html += '<div class="current-q"><span class="badge">第 ' + (iv.round + 1) + ' 轮 · 提问</span>' +
+        '<p>' + esc(q.q) + '</p></div>' +
+        '<div id="interceptBox" class="intercept"></div>' +
+        '<textarea id="answerInput" rows="4" placeholder="请输入你的回答（围绕本题作答；与岗位无关的内容会被拦截，且不计入轮次）"></textarea>' +
+        '<div class="row"><button class="btn primary" id="submitAnswer">提交回答并进入下一轮</button>' +
+        '<span class="muted">提交后给出点评并进入下一题，共 ' + ROUND_COUNT + ' 轮</span></div>';
+    }
+    box.innerHTML = html;
+    $('restartIv') && ($('restartIv').onclick = function () { state.interview = null; saveState(); renderInterview(); });
+    if (!iv.finished) $('submitAnswer').onclick = submitAnswer;
+  }
+
+  function renderReview(review, records) {
+    let h = '<div class="review"><h3>面试复盘 —— ' + esc(review.jobName) + '</h3>' +
+      '<div class="stat-line">完成轮次 ' + review.stat.rounds + ' · 命中考察要点 ' + review.stat.totalHits +
+      ' 次 · 平均回答长度 ' + review.stat.avgLen + ' 字</div>' +
+      '<h4>一、该岗位看重的点</h4><ol>' + review.requirements.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol>' +
+      '<h4>二、本轮表现优点</h4><ul>' + review.strengths.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+      '<h4>三、存在不足</h4><ul>' + review.weaknesses.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+      '<h4>四、改进方向</h4><p>' + esc(review.direction) + '</p>' +
+      '<h4>五、本轮表现对照（逐轮）</h4>' +
+      '<div class="table-wrap"><table><thead><tr><th>轮次</th><th>命中要点</th><th>回答摘要</th></tr></thead><tbody>' +
+      records.map(function (r) {
+        return '<tr><td>第 ' + r.round + ' 轮</td><td>' + esc(r.hits.length ? r.hits.join('、') : '未明显命中') +
+          '</td><td>' + esc(r.answer.length > 60 ? r.answer.slice(0, 60) + '…' : r.answer) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+    return h;
+  }
+
+  function bindStartButtons() {
+    document.querySelectorAll('[data-start]').forEach(function (btn) {
+      btn.onclick = function () { startInterview(btn.getAttribute('data-start')); };
+    });
+  }
+
+  // ---------- 简历模块 ----------
+  // 字段抽取：从纯文本中按规则抽取，抽不到即标「【未提供】」
+  function parseResumeField(text, field) {
+    const lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    const whole = text;
+    if (field === '姓名') {
+      let m = whole.match(/姓名\s*[:：]?\s*([\u4e00-\u9fa5]{2,4})/);
+      if (m) return { value: m[1], evidence: m[0] };
+      m = whole.match(/([\u4e00-\u9fa5]{2,4})\s*的?\s*(个人)?简历/);
+      if (m) return { value: m[1], evidence: m[0] };
+      // 首行若为 2-4 个纯汉字，视为姓名
+      if (lines.length && /^[\u4e00-\u9fa5]{2,4}$/.test(lines[0])) return { value: lines[0], evidence: lines[0] };
+      return { value: '【未提供】', evidence: '原文未找到姓名信息' };
+    }
+    if (field === '学历') {
+      const m = whole.match(/[^\n]*(博士|硕士|研究生|本科|学士|大专|专科|高中)[^\n]*/);
+      if (m) return { value: m[0].slice(0, 60), evidence: m[0] };
+      return { value: '【未提供】', evidence: '原文未提及学历' };
+    }
+    if (field === '技能') {
+      const m = whole.match(/(?:技能|技术栈|专业技能)\s*[:：]?\s*([^\n]+)/);
+      if (m) return { value: m[1].slice(0, 120), evidence: m[0] };
+      const words = hitKeywords(whole, ['Java', 'Python', 'JavaScript', 'C++', 'SQL', 'MySQL', 'React', 'Vue',
+        'HTML', 'CSS', 'Git', 'Linux', 'Redis', 'Spring', 'Node', '测试', '数据分析', '机器学习']);
+      if (words.length) return { value: words.join('、'), evidence: '原文中出现的技能词：' + words.join('、') };
+      return { value: '【未提供】', evidence: '原文未提及技能' };
+    }
+    const rules = {
+      '项目': [/(?:项目经历|项目经验|项目)\s*[:：]?\s*([^\n]+)/, '原文未提及项目经历'],
+      '实习': [/(?:实习经历|实习)\s*[:：]?\s*([^\n]+)/, '原文未提及实习经历'],
+      '获奖': [/(?:获奖|奖项|荣誉|竞赛)\s*[:：]?\s*([^\n]+)/, '原文未提及获奖情况']
+    };
+    if (rules[field]) {
+      const m = whole.match(rules[field][0]);
+      if (m) return { value: (m[1] || m[0]).slice(0, 120), evidence: m[0] };
+      return { value: '【未提供】', evidence: rules[field][1] };
+    }
+    return { value: '【未提供】', evidence: '无对应信息' };
+  }
+
+  // 措辞改述：仅规范化表达，绝不新增简历中不存在的事实
+  function paraphrase(line, jobName) {
+    let s = line.trim();
+    if (!s || s.indexOf('【未提供】') !== -1) return s;
+    s = s.replace(/^[-•*·\d.、\s]+/, '');
+    s = s.replace(/负责/g, '承担')
+         .replace(/参与了?/g, '参与')
+         .replace(/做了/g, '完成')
+         .replace(/会用/g, '掌握')
+         .replace(/熟悉/g, '具备')
+         .replace(/帮忙/g, '协助')
+         .replace(/搞/g, '推进')
+         .replace(/很多/g, '多项');
+    // 去除行尾多余标点
+    s = s.replace(/[，,；;]+$/, '');
+    return s;
+  }
+
+  function analyzeResume(text, jobId) {
+    const job = getJob(jobId);
+    if (!job) throw new Error('所选岗位不存在，请重新选择');
+    const fields = ['姓名', '学历', '技能', '项目', '实习', '获奖'];
+    const extracted = fields.map(function (f) {
+      const r = parseResumeField(text, f);
+      return { field: f, value: r.value, evidence: r.evidence, missing: r.value === '【未提供】' };
+    });
+
+    // 逐行生成「原文-改述」对照，确保不少于 10 条；不新增事实
+    const lines = text.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) {
+      return x && x.length >= 2 && x.indexOf('【未提供】') === -1;
+    });
+    const rows = lines.map(function (line, i) {
+      return {
+        no: i + 1,
+        original: line,
+        rewritten: paraphrase(line, job.name),
+        advice: '仅调整表达的专业度与条理性，未新增任何原文未给出的经历、技能或数据。'
+      };
+    });
+    // 若原文行数不足 10 条，用字段级对照补足，并明确标注来源
+    let k = rows.length;
+    extracted.forEach(function (f) {
+      if (k >= 10) return;
+      k += 1;
+      rows.push({
+        no: k,
+        original: f.field + '：' + (f.missing ? '【未提供】' : f.value),
+        rewritten: f.missing
+          ? f.field + '：【未提供】（原文无相关信息，不做补写）'
+          : f.field + '：' + paraphrase(f.value, job.name),
+        advice: f.missing ? '原文未提供该字段，按规则标记「【未提供】」，严禁编造。'
+                         : '依据原文对应字段做表述优化，未新增事实。'
+      });
+    });
+    if (rows.length < 10) {
+      job.requirements.slice(0, 10 - rows.length).forEach(function (req, idx) {
+        rows.push({
+          no: rows.length + 1,
+          original: '（原文未涉及该岗位要求）',
+          rewritten: '建议核对原文是否体现：' + req + '（若无对应事实，保持不写）',
+          advice: '岗位要求 ' + (idx + 1) + ' 的对照提醒，不构成对该用户经历的断言。'
+        });
+      });
+    }
+    return {
+      id: 'rs_' + Date.now(),
+      time: new Date().toLocaleString('zh-CN'),
+      jobId: jobId,
+      jobName: job.name,
+      raw: text,
+      fields: extracted,
+      rows: rows
+    };
+  }
+
+  function runResume() {
+    const text = ($('resumeInput').value || '').trim();
+    const jobId = $('resumeJob').value;
+    if (!text) { toast('请输入简历内容后再解析', 'err'); return; }
+    try {
+      const result = analyzeResume(text, jobId);
+      state.resume = result;
+      state.resumes.unshift(result);
+      if (state.resumes.length > 50) state.resumes.length = 50;
+      saveState();
+      renderResume();
+      toast('简历解析完成，已保存');
+    } catch (e) {
+      toast(e.message, 'err');
+    }
+  }
+
+  function renderResume() {
+    $('resumeJob').innerHTML = jobOptions(state.resume ? state.resume.jobId : JOBS[0].id);
+    const r = state.resume;
+    const box = $('resumeResult');
+    if (!r) { box.innerHTML = '<p class="muted">粘贴纯文本简历并选择目标岗位后，点击「开始解析」查看结果。</p>'; return; }
+    box.innerHTML =
+      '<div class="res-head"><strong>解析结果</strong><span class="muted">目标岗位：' + esc(r.jobName) + ' · ' + esc(r.time) + '</span></div>' +
+      '<div class="field-grid">' + r.fields.map(function (f) {
+        return '<div class="field' + (f.missing ? ' missing' : '') + '"><div class="field-k">' + esc(f.field) + '</div>' +
+          '<div class="field-v">' + esc(f.value) + '</div>' +
+          '<div class="field-e">' + esc(f.evidence) + '</div></div>';
+      }).join('') + '</div>' +
+      '<h4>按岗位改述对照（原文 → 改述，共 ' + r.rows.length + ' 条）</h4>' +
+      '<div class="table-wrap"><table><thead><tr><th>#</th><th>原文</th><th>改述建议</th><th>说明</th></tr></thead><tbody>' +
+      r.rows.map(function (row) {
+        return '<tr><td>' + row.no + '</td><td>' + esc(row.original) + '</td><td>' + esc(row.rewritten) +
+          '</td><td class="muted">' + esc(row.advice) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  // ---------- 对照表模块 ----------
+  function renderMapping() {
+    const box = $('mappingBody');
+    const selectedJob = getJob($('mapJob').value) || JOBS[0];
+    // 表一：面试问题与岗位要求的对应（8 条）
+    const qRows = selectedJob.questions.map(function (q, i) {
+      return {
+        no: i + 1,
+        a: q.q,
+        b: '要求 ' + (q.req + 1) + '：' + selectedJob.requirements[q.req],
+        c: '考察关键词：' + q.keywords.slice(0, 5).join('、')
+      };
+    });
+    // 表二：简历字段与原文的对应（最近一次解析；若无则用示例说明）
+    const fRows = state.resume
+      ? state.resume.fields.map(function (f, i) {
+          return { no: qRows.length + i + 1, a: f.field + '（' + f.value + '）', b: f.evidence, c: f.missing ? '缺失标记，未编造' : '来自原文，仅措辞优化' };
+        })
+      : [1, 2].map(function (i) {
+          return { no: qRows.length + i, a: '简历字段与原文对应', b: '完成一次简历解析后显示逐字段原文依据', c: '待解析' };
+        });
+    const all = qRows.concat(fRows);
+    box.innerHTML =
+      '<p class="muted">当前共 <strong>' + all.length + '</strong> 条对照（要求不少于 10 条）。表一为「面试问题 ↔ 岗位要求」，表二为「简历字段 ↔ 原文依据」。</p>' +
+      '<div class="table-wrap"><table><thead><tr><th>#</th><th>条目</th><th>对应依据</th><th>说明</th></tr></thead><tbody>' +
+      all.map(function (r) {
+        return '<tr><td>' + r.no + '</td><td>' + esc(r.a) + '</td><td>' + esc(r.b) + '</td><td class="muted">' + esc(r.c) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  // ---------- 历史模块 ----------
+  function renderHistory() {
+    const box = $('historyBody');
+    const ivs = state.interviews;
+    const rss = state.resumes;
+    if (!ivs.length && !rss.length) {
+      box.innerHTML = '<p class="muted">暂无记录。完成一场面试或一次简历解析后，记录会自动保存在本地，刷新/重启页面仍可查看。</p>';
+      return;
+    }
+    let h = '<h4>面试记录（' + ivs.length + '）</h4>';
+    h += ivs.length ? ivs.map(function (it) {
+      return '<details class="hist"><summary>' + esc(it.jobName) + ' · ' + it.round + ' 轮 · ' + esc(it.time) + '</summary>' +
+        '<div class="stat-line">命中考察要点 ' + it.review.stat.totalHits + ' 次</div>' +
+        '<h5>复盘</h5><ul>' + it.review.strengths.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
+        it.review.weaknesses.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+        '<h5>逐轮对话</h5>' + it.records.map(function (r) {
+          return '<div class="chat-item"><div class="q-line"><span class="badge">第 ' + r.round + ' 轮</span>' + esc(r.question) + '</div>' +
+            '<div class="a-line"><span class="badge alt">回答</span>' + esc(r.answer) + '</div>' +
+            '<div class="c-line"><span class="badge ok">点评</span><pre>' + esc(r.comment) + '</pre></div></div>';
+        }).join('') + '</details>';
+    }).join('') : '<p class="muted">暂无面试记录</p>';
+
+    h += '<h4>简历解析记录（' + rss.length + '）</h4>';
+    h += rss.length ? rss.map(function (r) {
+      return '<details class="hist"><summary>' + esc(r.jobName) + ' · ' + esc(r.time) + '</summary>' +
+        '<div class="field-grid">' + r.fields.map(function (f) {
+          return '<div class="field' + (f.missing ? ' missing' : '') + '"><div class="field-k">' + esc(f.field) +
+            '</div><div class="field-v">' + esc(f.value) + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="table-wrap"><table><thead><tr><th>#</th><th>原文</th><th>改述</th></tr></thead><tbody>' +
+        r.rows.map(function (row) { return '<tr><td>' + row.no + '</td><td>' + esc(row.original) + '</td><td>' + esc(row.rewritten) + '</td></tr>'; }).join('') +
+        '</tbody></table></div></details>';
+    }).join('') : '<p class="muted">暂无简历记录</p>';
+
+    box.innerHTML = h;
+  }
+
+  // ---------- 视图切换 ----------
+  function switchView(view) {
+    state.view = view;
+    saveState();
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.classList.toggle('active', t.getAttribute('data-view') === view);
+    });
+    document.querySelectorAll('.panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + view);
+    });
+    if (view === 'interview') renderInterview();
+    if (view === 'resume') renderResume();
+    if (view === 'mapping') renderMapping();
+    if (view === 'history') renderHistory();
+  }
+
+  function init() {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      t.onclick = function () { switchView(t.getAttribute('data-view')); };
+    });
+    $('resumeJob').innerHTML = jobOptions(JOBS[0].id);
+    $('mapJob').innerHTML = jobOptions(JOBS[0].id);
+    $('runResume').onclick = runResume;
+    $('mapJob').onchange = renderMapping;
+    switchView(state.view || 'interview');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>

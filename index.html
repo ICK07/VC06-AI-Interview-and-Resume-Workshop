@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VC06 · AI 面试与简历工坊</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>AI 面试与简历工坊 <span class="tag">VC06</span></h1>
+      <p class="sub">选岗位练 8 轮模拟面试 · 简历按岗位改述不编造 · 本地自动保存</p>
+    </div>
+  </header>
+
+  <nav class="tabs wrap">
+    <button class="tab active" data-view="interview">模拟面试</button>
+    <button class="tab" data-view="resume">简历优化</button>
+    <button class="tab" data-view="mapping">对照表</button>
+    <button class="tab" data-view="history">历史记录</button>
+  </nav>
+
+  <main class="wrap">
+    <section id="panel-interview" class="panel active">
+      <div id="interviewBody"></div>
+    </section>
+
+    <section id="panel-resume" class="panel">
+      <div class="card">
+        <div class="row">
+          <label>目标岗位 <select id="resumeJob"></select></label>
+        </div>
+        <textarea id="resumeInput" rows="9" placeholder="在此粘贴纯文本简历，例如：
+张三
+学历：本科，计算机科学与技术专业
+技能：Java、MySQL、Git
+项目：负责校园二手交易平台后端接口开发，使用 Spring Boot 实现登录与商品管理
+（缺少的字段会自动标为【未提供】，不会编造）"></textarea>
+        <div class="row">
+          <button class="btn primary" id="runResume">开始解析</button>
+          <span class="muted">仅接受纯文本粘贴；缺字段标「【未提供】」，不新增原文没有的事实</span>
+        </div>
+      </div>
+      <div id="resumeResult" class="card"></div>
+    </section>
+
+    <section id="panel-mapping" class="panel">
+      <div class="card">
+        <div class="row">
+          <label>查看岗位 <select id="mapJob"></select></label>
+        </div>
+        <div id="mappingBody"></div>
+      </div>
+    </section>
+
+    <section id="panel-history" class="panel">
+      <div class="card" id="historyBody"></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">VC06-AI 面试与简历工坊 · 课程示例项目 · 数据仅存于本机浏览器</footer>
+  <div id="toast" class="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

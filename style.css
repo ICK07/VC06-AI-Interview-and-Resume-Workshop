@@ -1,0 +1,117 @@
+/* VC06-AI 面试与简历工坊 —— 简洁浅色样式，无外部依赖 */
+:root {
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --line: #e4e9f0;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #0f766e;
+  --soft: #eff6ff;
+  --warn: #b45309;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.65 "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.top { background: var(--card); border-bottom: 1px solid var(--line); padding: 20px 0 16px; }
+.top h1 { margin: 0; font-size: 22px; letter-spacing: .3px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--primary);
+  background: var(--soft); border: 1px solid #dbeafe; border-radius: 5px; padding: 1px 7px; vertical-align: 2px; }
+.sub { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 8px; padding-top: 16px; padding-bottom: 4px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: var(--card); color: var(--text);
+  padding: 8px 18px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.tab:hover { border-color: #c7d2fe; }
+.tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+main { padding-top: 16px; padding-bottom: 40px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.card, .job-card, .current-q, .review, .chat-item {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px;
+}
+.job-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.job-card h3 { margin: 0 0 8px; font-size: 17px; }
+.job-card p { margin: 0 0 10px; color: var(--text); font-size: 14px; }
+.job-card .btn { margin-top: 12px; }
+.muted { color: var(--muted); font-size: 13px; }
+.btn { border: 0; border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer; font-weight: 500; }
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.btn.ghost:hover { color: var(--text); }
+.btn.sm { padding: 5px 11px; font-size: 12px; }
+.row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+label { font-size: 14px; }
+select { border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; background: #fff; color: var(--text); font-size: 14px; }
+textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+  font: 14px/1.6 inherit; font-family: inherit; color: var(--text); resize: vertical; background: #fff; }
+textarea:focus, select:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+.iv-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; font-size: 14px; }
+.round-tag { background: var(--soft); color: var(--primary); border-radius: 6px; padding: 3px 10px; font-weight: 600; font-size: 13px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; color: var(--primary);
+  background: var(--soft); border-radius: 5px; padding: 1px 8px; margin-right: 8px; white-space: nowrap; }
+.badge.alt { color: var(--accent); background: #ecfdf5; }
+.badge.ok { color: var(--warn); background: #fffbeb; }
+.current-q p { margin: 10px 0 0; font-size: 16px; font-weight: 600; }
+.chat-item { font-size: 14px; }
+.q-line, .a-line { margin-bottom: 8px; }
+.c-line pre { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 13.5px; color: #374151; }
+.intercept { display: none; background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+  border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+.intercept.show { display: block; }
+.review h3 { margin: 0 0 6px; }
+.review h4 { margin: 18px 0 6px; font-size: 15px; border-left: 3px solid var(--primary); padding-left: 9px; }
+.review ol, .review ul { margin: 6px 0; padding-left: 26px; }
+.stat-line { color: var(--muted); font-size: 13px; margin: 4px 0; }
+.res-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 12px; }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 10px 0 16px; }
+.field { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.field.missing { background: #fffbeb; border-color: #fde68a; }
+.field-k { font-size: 12px; color: var(--muted); font-weight: 600; }
+.field-v { font-size: 14px; margin: 3px 0; word-break: break-word; }
+.field.missing .field-v { color: var(--warn); font-weight: 600; }
+.field-e { font-size: 12px; color: var(--muted); }
+h4 { font-size: 15px; margin: 16px 0 8px; }
+h5 { font-size: 14px; margin: 12px 0 6px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f8fafc; font-weight: 600; white-space: nowrap; }
+td { word-break: break-word; }
+details.hist { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; background: #fcfdff; }
+details.hist summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.foot { color: var(--muted); font-size: 12px; padding-top: 8px; padding-bottom: 24px; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+  background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: .2s; z-index: 99; max-width: 90vw; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.err { background: #b91c1c; }
+
+/* ===== 移动端适配（窄屏 / 手机浏览器） ===== */
+@media (max-width: 600px) {
+  .wrap { padding: 0 12px; }
+  .top { padding: 14px 0 12px; }
+  .top h1 { font-size: 18px; }
+  .tag { font-size: 11px; }
+  .sub { font-size: 12px; }
+  .tabs { gap: 6px; padding-top: 12px; }
+  .tab { padding: 7px 13px; font-size: 13px; }
+  .card, .job-card, .current-q, .review, .chat-item { padding: 13px 14px; }
+  .job-grid, .field-grid { grid-template-columns: 1fr; }
+  .iv-head { gap: 8px; }
+  .iv-head .btn { margin-left: auto; }
+  .row { gap: 8px; }
+  .row > .btn.primary { width: 100%; }
+  .btn { padding: 10px 16px; }
+  .badge { white-space: normal; }
+  table { font-size: 12px; }
+  th, td { padding: 7px 8px; }
+  /* 16px 可避免 iOS Safari 聚焦输入框时自动放大页面 */
+  select, textarea { font-size: 16px; }
+}
